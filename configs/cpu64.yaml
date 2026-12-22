@@ -1,0 +1,13 @@
+# Version légère du vrai jeu de données : 64 x 64, entraînable sans GPU
+name: cpu64
+seed: 42
+data_dir: data/raw
+only_folder: "true"   # "true" = zelliges marocains ; "false" = autres carreaux
+image_size: 64
+max_images: 1500
+split: [0.70, 0.15, 0.15]
+batch_size: 16
+gan: {steps: 1500, base: 24, lr: 0.0002, l1_hole: 10.0, l1_known: 1.0, adv: 0.2}
+vqvae: {steps: 2500, base: 48, dim: 32, n_codes: 128, down: 4, beta: 0.25, lr: 0.0005}
+pixelcnn: {steps: 2500, channels: 48, layers: 6, dropout: 0.1, lr: 0.0005}
+eval: {n_images: 60, n_samples: 4, temperature: 0.9, batch_size: 30}

@@ -1,0 +1,9 @@
+torch>=2.1
+numpy
+pillow
+scipy
+matplotlib
+pyyaml
+tqdm
+lpips          # facultatif : métrique perceptuelle
+pytest         # facultatif : tests

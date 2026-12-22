@@ -1,0 +1,35 @@
+# Expérience principale : à lancer sur Colab / Kaggle (GPU, < 12 Go de VRAM)
+name: zellige128
+seed: 42
+data_dir: data/raw
+only_folder: "true"   # "true" = zelliges marocains ; "false" = autres carreaux
+image_size: 128
+max_images: 1500
+split: [0.70, 0.15, 0.15]
+batch_size: 32
+gan:
+  steps: 15000
+  base: 48
+  lr: 0.0002
+  l1_hole: 10.0      # poids de la fidélité dans le trou
+  l1_known: 1.0
+  adv: 0.2           # poids adversarial
+vqvae:
+  steps: 12000
+  base: 96
+  dim: 64
+  n_codes: 256
+  down: 4            # 128 px -> grille 32 x 32 codes
+  beta: 0.25
+  lr: 0.0003
+pixelcnn:
+  steps: 15000
+  channels: 96
+  layers: 10
+  dropout: 0.2
+  lr: 0.0003
+eval:
+  n_images: 100
+  n_samples: 4
+  temperature: 0.9
+  batch_size: 25

@@ -1,0 +1,9 @@
+.claude/
+data/raw/
+data/synthetic/
+checkpoints/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.pt
+*.zip
